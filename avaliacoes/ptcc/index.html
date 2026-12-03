@@ -173,16 +173,20 @@
             if (typeof html2pdf !== 'function') throw new Error('Não foi possível carregar o gerador de PDF. Verifique a conexão e recarregue a página.');
             mensagem.textContent = 'Gerando PDF. Aguarde...';
             botoes.forEach(botao => { botao.disabled = true; });
+            const posicaoX = window.scrollX;
+            const posicaoY = window.scrollY;
             try {
+                window.scrollTo(0, 0);
                 return await html2pdf().set({
                     margin: 8,
                     filename: arquivo,
                     image: { type: 'jpeg', quality: 0.98 },
-                    html2canvas: { scale: 2, useCORS: true },
+                    html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
                     jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
                     pagebreak: { mode: ['css', 'legacy'] }
                 }).from(prepararProvaParaPdf()).outputPdf('blob');
             } finally {
+                window.scrollTo(posicaoX, posicaoY);
                 botoes.forEach(botao => { botao.disabled = false; });
             }
         }
