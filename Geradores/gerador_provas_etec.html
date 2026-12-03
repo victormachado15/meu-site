@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Avaliações - Etec Hortolândia</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../avaliacoes/js/pdf.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .brand-logos { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
@@ -515,7 +516,7 @@
 
             questoes.forEach((q, index) => {
                 let div = document.createElement('div');
-                div.className = 'p-5 bg-white border border-slate-200 rounded-lg shadow-sm space-y-3';
+                div.className = 'questao p-5 bg-white border border-slate-200 rounded-lg shadow-sm space-y-3';
                 
                 let imgHtml = q.imagem ? `<div class="my-2"><img src="${escaparHtml(q.imagem)}" class="max-h-48 rounded border border-slate-200 object-contain"></div>` : '';
 
@@ -727,6 +728,10 @@
         }
 
         async function gerarHtmlAluno() {
+            if (typeof criarPdfAvaliacao !== 'function') {
+                alert('Não foi possível carregar as funções de PDF. Verifique se o arquivo avaliacoes/js/pdf.js está disponível.');
+                return;
+            }
             atualizarVisualizacaoAluno();
             const containerHtml = document.getElementById('provaAlunoContainer').innerHTML;
             let marcasHtml = renderizarMarcasInstitucionais();
@@ -747,12 +752,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Avaliação - Etec Hortolândia</title>
     <script src="https://cdn.tailwindcss.com"><\/script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"><\/script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .brand-logos { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
         .brand-logo { width: 76px; height: 48px; padding: 4px; display: flex; align-items: center; justify-content: center; background: white; border: 1px solid #e2e8f0; border-radius: 3px; }
         .brand-logo-governo { background: #7f1d1d; border-color: #7f1d1d; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
         .brand-logo img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+        .questao { break-inside: avoid; page-break-inside: avoid; }
         @media print { .no-print { display: none !important; } }
     </style>
 </head>
@@ -760,11 +767,11 @@
     <header class="bg-red-800 text-white shadow-md no-print">
         <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
             <h1 class="text-base font-bold">ETEC HORTOLÂNDIA — Avaliação</h1>
-            <button onclick="window.print()" class="px-3 py-1.5 bg-red-900 text-xs font-semibold rounded hover:bg-red-950">Imprimir / PDF</button>
+            <button type="button" data-pdf class="px-3 py-1.5 bg-red-900 text-xs font-semibold rounded hover:bg-red-950">Gerar PDF</button>
         </div>
     </header>
     <main class="flex-grow max-w-4xl w-full mx-auto p-4 md:p-6">
-        <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+        <div id="prova" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
             <div class="border-b-2 border-red-800 pb-4 mb-6 flex flex-col md:flex-row justify-between items-center gap-4">
                 <div class="flex items-center gap-3">
                     <div class="brand-logos">${marcasHtml}</div>
@@ -792,18 +799,36 @@
             </div>
             <div class="mb-6 p-3 bg-red-50 border-l-4 border-red-800 text-xs text-red-900 rounded">
                 <strong>Instruções:</strong> <span class="whitespace-pre-wrap">${escaparHtml(document.getElementById('instrucoes').value)}</span>
+                <p class="mt-1">Gerar PDF e Enviar Prova baixam a prova preenchida em PDF.</p>
             </div>
             <div class="space-y-6">
                 ${containerHtml}
             </div>
-            <div class="mt-8 pt-4 border-t border-slate-200 flex justify-between items-center no-print">
-                <button onclick="alert('Prova concluída!')" class="px-6 py-2 bg-emerald-600 text-white font-semibold rounded text-sm">Enviar Prova</button>
-            </div>
         </div>
+        <div class="mt-6 flex flex-wrap items-center gap-3 no-print">
+            <button type="button" data-pdf class="px-6 py-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded text-sm">Gerar PDF</button>
+            <button type="button" data-pdf class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded text-sm">Enviar Prova</button>
+        </div>
+        <p id="mensagem" role="status" aria-live="polite" class="mt-3 text-sm text-slate-700 no-print"></p>
     </main>
     <footer class="bg-slate-900 text-slate-400 text-xs py-4 mt-auto text-center no-print">
         <p>Etec Hortolândia &copy; ${new Date().getFullYear()} — Desenvolvido por Victor de Andrade Machado (TraceTech)</p>
     </footer>
+    <script>
+        ${criarPdfAvaliacao.toString()}
+        const PdfAvaliacao = criarPdfAvaliacao();
+        const botoes = document.querySelectorAll('[data-pdf]');
+        const mensagem = document.getElementById('mensagem');
+        botoes.forEach(botao => {
+            botao.addEventListener('click', async () => {
+                try {
+                    await PdfAvaliacao.gerarEbaixarPdf({ prefixo: 'prova_aluno', prova: document.getElementById('prova'), mensagem, botoes });
+                } catch (erro) {
+                    mensagem.textContent = 'Não foi possível gerar o PDF: ' + erro.message;
+                }
+            });
+        });
+    <\/script>
 </body>
 </html>`;
 

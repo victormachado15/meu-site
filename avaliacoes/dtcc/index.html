@@ -6,6 +6,7 @@
     <title>Exercício de Recuperação — DTCC | Etec Hortolândia</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="../js/pdf.js"></script>
     <style>
         .brand-logos { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
         .brand-logo { width: 76px; height: 48px; padding: 4px; display: flex; align-items: center; justify-content: center; background: white; border: 1px solid #e2e8f0; border-radius: 3px; }
@@ -150,69 +151,11 @@
         const mensagem = document.getElementById('mensagem');
         const botoes = document.querySelectorAll('[data-pdf], #enviar');
 
-        function nomeArquivo() {
-            const nome = document.getElementById('alunoNome').value.trim();
-            if (!nome) throw new Error('Preencha o nome completo do aluno antes de gerar o PDF.');
-            const parte = nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, '_').replace(/^_+|_+$/g, '').toLowerCase();
-            if (!parte) throw new Error('Informe um nome válido para gerar o PDF.');
-            return `prova_dtcc_recuperacao_${parte}.pdf`;
-        }
-
-        function prepararProvaParaPdf() {
-            const original = document.getElementById('prova');
-            const copia = original.cloneNode(true);
-            const camposOriginais = original.querySelectorAll('input, textarea');
-            copia.querySelectorAll('input, textarea').forEach((campo, indice) => {
-                const valor = camposOriginais[indice];
-                const texto = document.createElement('div');
-                texto.className = campo.className;
-                texto.style.whiteSpace = 'pre-wrap';
-                texto.style.minHeight = campo.tagName === 'TEXTAREA' ? `${campo.rows * 1.5}em` : '';
-                texto.textContent = campo.type === 'date' && valor.value
-                    ? valor.value.split('-').reverse().join('/')
-                    : valor.value || '—';
-                campo.replaceWith(texto);
-            });
-            return copia;
-        }
-
-        async function gerarPdf(arquivo) {
-            if (typeof html2pdf !== 'function') throw new Error('Não foi possível carregar o gerador de PDF. Verifique a conexão e recarregue a página.');
-            mensagem.textContent = 'Gerando PDF. Aguarde...';
-            botoes.forEach(botao => { botao.disabled = true; });
-            const posicaoX = window.scrollX;
-            const posicaoY = window.scrollY;
-            try {
-                window.scrollTo(0, 0);
-                return await html2pdf().set({
-                    margin: 8,
-                    filename: arquivo,
-                    image: { type: 'jpeg', quality: 0.98 },
-                    html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
-                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-                    pagebreak: { mode: ['css', 'legacy'] }
-                }).from(prepararProvaParaPdf()).outputPdf('blob');
-            } finally {
-                window.scrollTo(posicaoX, posicaoY);
-                botoes.forEach(botao => { botao.disabled = false; });
-            }
-        }
-
-        function baixarPdf(pdf, arquivo) {
-            const url = URL.createObjectURL(pdf);
-            const link = document.createElement('a');
-            link.href = url;
-            link.download = arquivo;
-            link.click();
-            setTimeout(() => URL.revokeObjectURL(url), 60000);
-        }
-
         async function gerarEbaixarPdf() {
             try {
-                const arquivo = nomeArquivo();
-                const pdf = await gerarPdf(arquivo);
-                baixarPdf(pdf, arquivo);
-                mensagem.textContent = `PDF gerado: ${arquivo}`;
+                await PdfAvaliacao.gerarEbaixarPdf({
+                    prefixo: 'prova_dtcc_recuperacao', prova: document.getElementById('prova'), mensagem, botoes
+                });
             } catch (erro) {
                 mensagem.textContent = `Não foi possível gerar o PDF: ${erro.message}`;
             }
