@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prova de Recuperação — PTCC | Etec Hortolândia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        .brand-logos { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .brand-logo { width: 76px; height: 48px; padding: 4px; display: flex; align-items: center; justify-content: center; background: white; border: 1px solid #e2e8f0; border-radius: 3px; }
+        .brand-logo-governo { background: #7f1d1d; border-color: #7f1d1d; }
+        .brand-logo img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+        .questao { break-inside: avoid; page-break-inside: avoid; }
+        textarea { resize: vertical; }
+        @media print { .no-print { display: none !important; } body { background: white !important; } }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col font-sans text-slate-800">
+    <header class="bg-red-800 text-white shadow-md no-print">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <h1 class="text-base font-bold">ETEC HORTOLÂNDIA — Avaliação</h1>
+            <button type="button" data-pdf class="px-3 py-1.5 bg-red-900 text-xs font-semibold rounded hover:bg-red-950">Gerar PDF</button>
+        </div>
+    </header>
+    <main class="flex-grow max-w-4xl w-full mx-auto p-4 md:p-6">
+        <div id="prova" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+            <div class="border-b-2 border-red-800 pb-4 mb-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="brand-logos">
+                        <div class="brand-logo"><img src="https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2022/09/logo-cps-2022.svg" alt="Centro Paula Souza" crossorigin="anonymous"></div>
+                        <div class="brand-logo brand-logo-governo"><img src="https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2026/06/logo-brasao-do-estado-sp.png" alt="Governo do Estado de São Paulo" crossorigin="anonymous"></div>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-red-900">ETEC HORTOLÂNDIA</h2>
+                        <p class="text-xs text-slate-600">Centro Paula Souza — Governo do Estado de São Paulo</p>
+                    </div>
+                </div>
+                <div class="text-right text-xs text-slate-600">
+                    <p><strong>Matéria:</strong> Planejamento do Trabalho de Conclusão de Curso (PTCC)</p>
+                    <p><strong>Professor:</strong> Victor Machado</p>
+                    <p><strong>Avaliação:</strong> Prova de Recuperação</p>
+                </div>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="alunoNome" class="block text-xs font-bold text-slate-700 mb-1">Nome completo do aluno</label>
+                    <input type="text" id="alunoNome" class="w-full p-2 border rounded text-sm bg-white" placeholder="Seu nome completo" autocomplete="name">
+                </div>
+                <div>
+                    <label for="alunoNum" class="block text-xs font-bold text-slate-700 mb-1">Número / RA</label>
+                    <input type="text" id="alunoNum" class="w-full p-2 border rounded text-sm bg-white" placeholder="Seu número">
+                </div>
+                <div>
+                    <label for="turma" class="block text-xs font-bold text-slate-700 mb-1">Turma</label>
+                    <input type="text" id="turma" class="w-full p-2 border rounded text-sm bg-white" placeholder="Sua turma">
+                </div>
+                <div>
+                    <label for="dataProva" class="block text-xs font-bold text-slate-700 mb-1">Data</label>
+                    <input type="date" id="dataProva" class="w-full p-2 border rounded text-sm bg-white">
+                </div>
+            </div>
+            <div class="mb-6 p-3 bg-red-50 border-l-4 border-red-800 text-xs text-red-900 rounded">
+                <strong>Instruções:</strong>
+                <ul class="list-disc pl-5 mt-1">
+                    <li>Leia atentamente cada situação e responda com clareza, justificando suas decisões com os conceitos estudados em PTCC.</li>
+                    <li>A avaliação possui 10 questões discursivas, valendo 1,0 ponto cada.</li>
+                    <li>Preencha seus dados e respostas. Use qualquer um dos botões Gerar PDF ou Enviar para baixar a prova preenchida em PDF.</li>
+                </ul>
+            </div>
+            <div id="questoes" class="space-y-6"></div>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center gap-3 no-print">
+            <button type="button" data-pdf class="px-6 py-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded text-sm">Gerar PDF</button>
+            <button type="button" id="enviar" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded text-sm">Enviar</button>
+        </div>
+        <p id="mensagem" role="status" aria-live="polite" class="mt-3 text-sm text-slate-700 no-print"></p>
+    </main>
+    <footer class="bg-slate-900 text-slate-400 text-xs py-4 mt-auto text-center no-print">
+        <p>Etec Hortolândia — Desenvolvido por Victor de Andrade Machado (TraceTech)</p>
+    </footer>
+    <script>
+        const questoes = [
+            {
+                enunciado: 'Um grupo de estudantes deseja desenvolver um sistema para uma pequena empresa de comércio eletrônico. Durante uma conversa com os responsáveis, percebeu que os pedidos são registrados manualmente, os estoques são atualizados com atraso e os clientes frequentemente entram em contato para saber a situação de suas compras.\n\nInicialmente, o grupo decidiu que desenvolveria uma aplicação utilizando inteligência artificial, pois considera essa tecnologia moderna e interessante.\n\nAnalise a situação e explique como o grupo deveria conduzir a identificação do problema antes de definir as tecnologias e funcionalidades do projeto. Em sua resposta, considere as necessidades da empresa, os usuários envolvidos e as possíveis oportunidades de melhoria.'
+            },
+            {
+                enunciado: 'Um grupo escolheu como tema de TCC o desenvolvimento de soluções tecnológicas para a educação. Entretanto, ao iniciar o planejamento, percebeu que o assunto envolve diferentes níveis de ensino, públicos, tecnologias e possibilidades de aplicação.\n\nExplique por que trabalhar com um tema muito amplo pode comprometer o desenvolvimento de um projeto acadêmico. Em seguida, apresente uma possibilidade de delimitação desse tema, indicando o público-alvo, o contexto de aplicação e o problema que o projeto poderia abordar.'
+            },
+            {
+                enunciado: 'Uma equipe pretende desenvolver uma plataforma web para conectar pequenos produtores rurais a consumidores da região. A proposta apresenta uma necessidade identificada no mercado e poderia beneficiar diferentes pessoas. Entretanto, os integrantes possuem pouco conhecimento sobre integrações de pagamento, logística e segurança de transações, além de um prazo limitado para concluir o trabalho.\n\nConsiderando os critérios de pertinência, relevância e viabilidade, analise a proposta apresentada. Explique por que esses três critérios precisam ser considerados em conjunto e apresente uma decisão que poderia tornar o projeto mais adequado à realidade da equipe.'
+            },
+            {
+                enunciado: 'Durante a elaboração de um TCC, um grupo apresentou a seguinte descrição:\n\n"Nosso projeto será um aplicativo para organizar os estudos dos alunos, com cadastro, calendário, notificações e inteligência artificial."\n\nO professor questionou qual problema justificaria a criação desse aplicativo. Os estudantes responderam que pretendiam desenvolver algo moderno e que gostavam de programação.\n\nExplique o que está faltando na proposta apresentada. Reescreva a ideia de maneira que exista uma situação-problema claramente identificada, relacionando a necessidade observada à solução que o grupo pretende desenvolver.'
+            },
+            {
+                enunciado: 'Uma equipe identificou dificuldades enfrentadas por pequenos comerciantes no controle de produtos e decidiu desenvolver um sistema web para auxiliar na gestão de estoque.\n\nNo planejamento inicial, apresentou o seguinte objetivo geral:\n\n"Fazer um sistema moderno e bonito para ajudar os comerciantes."\n\nComo objetivos específicos, registrou:\n- Utilizar HTML, CSS e JavaScript;\n- Escolher as cores da interface;\n- Criar uma apresentação do projeto;\n- Aprender a programar melhor.\n\nAnalise os objetivos apresentados e explique por que eles não representam adequadamente o planejamento acadêmico do projeto. Elabore uma nova versão do objetivo geral e apresente três objetivos específicos coerentes com o resultado pretendido.'
+            },
+            {
+                enunciado: 'Um grupo pretende desenvolver um site para divulgar serviços oferecidos por profissionais autônomos de um determinado bairro. Durante a apresentação da proposta, os integrantes justificaram a escolha afirmando que seria interessante desenvolver um site, que gostam de trabalhar com desenvolvimento web e que desejam utilizar tecnologias aprendidas durante o curso.\n\nConsiderando a função da justificativa em um projeto acadêmico, explique por que os argumentos apresentados são insuficientes. Elabore uma justificativa mais consistente, demonstrando a existência de uma necessidade, suas possíveis consequências e os benefícios que a solução poderá proporcionar.'
+            },
+            {
+                enunciado: 'Antes de desenvolver uma plataforma de agendamento de consultas para pequenos consultórios, um grupo descobriu que existem diversos sistemas semelhantes disponíveis no mercado. Alguns oferecem funcionalidades gratuitas, enquanto outros possuem recursos avançados mediante pagamento.\n\nDiante dessa descoberta, parte da equipe sugeriu abandonar o projeto, pois considerou que não haveria mais nada de novo a desenvolver.\n\nExplique por que a existência de soluções semelhantes não significa necessariamente que o projeto perdeu sua relevância. Discuta como a pesquisa de soluções existentes pode ajudar a identificar limitações, necessidades não atendidas e oportunidades para diferenciar a proposta.'
+            },
+            {
+                enunciado: 'Uma equipe apresentou o seguinte resumo inicial:\n\n"Este trabalho tem como finalidade desenvolver um sistema utilizando tecnologias web. O projeto contará com uma interface intuitiva, banco de dados e funcionalidades para facilitar a utilização pelos usuários. Serão aplicados conhecimentos adquiridos durante o curso."\n\nEmbora o texto apresente algumas características técnicas, não deixa claro qual necessidade motivou o desenvolvimento.\n\nExplique quais informações importantes estão ausentes nesse resumo e como elas poderiam ser incorporadas para apresentar melhor a proposta. Considere a relação entre problema, público-alvo, solução e finalidade do projeto.'
+            },
+            {
+                enunciado: 'Uma equipe planejou desenvolver uma plataforma completa para uma instituição de ensino, incluindo controle acadêmico, financeiro, biblioteca, comunicação com responsáveis, gerenciamento de professores, emissão de documentos e aplicativo para dispositivos móveis.\n\nApós algumas semanas, os estudantes perceberam que a quantidade de funcionalidades exigiria conhecimentos, recursos e tempo superiores aos disponíveis.\n\nAnalise os riscos de manter o escopo original. Explique como a equipe poderia reorganizar o projeto, estabelecendo prioridades e delimitando suas funcionalidades sem comprometer o atendimento ao problema inicialmente identificado.'
+            },
+            {
+                enunciado: 'Um grupo está na fase inicial de planejamento do TCC. Já escolheu um tema, identificou um problema, elaborou um título provisório e apresentou os primeiros objetivos. Entretanto, os integrantes ainda discordam sobre algumas funcionalidades, não definiram como irão pesquisar as necessidades dos usuários e não estabeleceram um cronograma de atividades.\n\nConsiderando as etapas de planejamento de um projeto acadêmico, analise a situação do grupo e explique quais providências deveriam ser tomadas antes de avançar para o desenvolvimento da solução. Justifique a importância da pesquisa, da organização das atividades e do registro das decisões para o sucesso do TCC.'
+            }
+        ];
+        const container = document.getElementById('questoes');
+        questoes.forEach((questao, indice) => {
+            const secao = document.createElement('section');
+            secao.className = 'questao p-5 bg-white border border-slate-200 rounded-lg shadow-sm space-y-3';
+            const cabecalho = document.createElement('div');
+            cabecalho.className = 'flex justify-between items-start';
+            const titulo = document.createElement('h3');
+            titulo.className = 'text-sm font-bold text-slate-800';
+            titulo.textContent = `Questão ${indice + 1}`;
+            const valor = document.createElement('span');
+            valor.className = 'text-xs font-semibold px-2 py-0.5 bg-slate-100 text-slate-700 rounded';
+            valor.textContent = '(1,0 pt)';
+            cabecalho.append(titulo, valor);
+            const enunciado = document.createElement('p');
+            enunciado.className = 'text-sm text-slate-700 whitespace-pre-wrap';
+            enunciado.textContent = questao.enunciado;
+            const resposta = document.createElement('textarea');
+            resposta.name = `resposta_${indice}`;
+            resposta.rows = 7;
+            resposta.className = 'w-full p-3 border border-slate-300 rounded text-sm bg-white';
+            resposta.placeholder = 'Digite sua resposta...';
+            resposta.setAttribute('aria-label', `Resposta da questão ${indice + 1}`);
+            secao.append(cabecalho, enunciado, resposta);
+            container.appendChild(secao);
+        });
+
+        const hoje = new Date();
+        document.getElementById('dataProva').value = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`;
+        const mensagem = document.getElementById('mensagem');
+        const botoes = document.querySelectorAll('[data-pdf], #enviar');
+
+        function nomeArquivo() {
+            const nome = document.getElementById('alunoNome').value.trim();
+            if (!nome) throw new Error('Preencha o nome completo do aluno antes de gerar o PDF.');
+            const parte = nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, '_').replace(/^_+|_+$/g, '').toLowerCase();
+            if (!parte) throw new Error('Informe um nome válido para gerar o PDF.');
+            return `prova_ptcc_recuperacao_${parte}.pdf`;
+        }
+
+        function prepararProvaParaPdf() {
+            const original = document.getElementById('prova');
+            const copia = original.cloneNode(true);
+            const camposOriginais = original.querySelectorAll('input, textarea');
+            copia.querySelectorAll('input, textarea').forEach((campo, indice) => {
+                const valor = camposOriginais[indice];
+                const texto = document.createElement('div');
+                texto.className = campo.className;
+                texto.style.whiteSpace = 'pre-wrap';
+                texto.style.minHeight = campo.tagName === 'TEXTAREA' ? `${campo.rows * 1.5}em` : '';
+                texto.textContent = campo.type === 'date' && valor.value
+                    ? valor.value.split('-').reverse().join('/')
+                    : valor.value || '—';
+                campo.replaceWith(texto);
+            });
+            return copia;
+        }
+
+        async function gerarPdf(arquivo) {
+            if (typeof html2pdf !== 'function') throw new Error('Não foi possível carregar o gerador de PDF. Verifique a conexão e recarregue a página.');
+            mensagem.textContent = 'Gerando PDF. Aguarde...';
+            botoes.forEach(botao => { botao.disabled = true; });
+            try {
+                return await html2pdf().set({
+                    margin: 8,
+                    filename: arquivo,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                    pagebreak: { mode: ['css', 'legacy'] }
+                }).from(prepararProvaParaPdf()).outputPdf('blob');
+            } finally {
+                botoes.forEach(botao => { botao.disabled = false; });
+            }
+        }
+
+        function baixarPdf(pdf, arquivo) {
+            const url = URL.createObjectURL(pdf);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = arquivo;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+        }
+
+        async function gerarEbaixarPdf() {
+            try {
+                const arquivo = nomeArquivo();
+                const pdf = await gerarPdf(arquivo);
+                baixarPdf(pdf, arquivo);
+                mensagem.textContent = `PDF gerado: ${arquivo}`;
+            } catch (erro) {
+                mensagem.textContent = `Não foi possível gerar o PDF: ${erro.message}`;
+            }
+        }
+
+        document.querySelectorAll('[data-pdf], #enviar').forEach(botao => {
+            botao.addEventListener('click', gerarEbaixarPdf);
+        });
+    </script>
+</body>
+</html>

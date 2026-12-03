@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício de Recuperação — DTCC | Etec Hortolândia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        .brand-logos { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .brand-logo { width: 76px; height: 48px; padding: 4px; display: flex; align-items: center; justify-content: center; background: white; border: 1px solid #e2e8f0; border-radius: 3px; }
+        .brand-logo-governo { background: #7f1d1d; border-color: #7f1d1d; }
+        .brand-logo img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+        .questao { break-inside: avoid; page-break-inside: avoid; }
+        textarea { resize: vertical; }
+        @media print { .no-print { display: none !important; } body { background: white !important; } }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col font-sans text-slate-800">
+    <header class="bg-red-800 text-white shadow-md no-print">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+            <h1 class="text-base font-bold">ETEC HORTOLÂNDIA — Avaliação</h1>
+            <button type="button" data-pdf class="px-3 py-1.5 bg-red-900 text-xs font-semibold rounded hover:bg-red-950">Gerar PDF</button>
+        </div>
+    </header>
+    <main class="flex-grow max-w-4xl w-full mx-auto p-4 md:p-6">
+        <div id="prova" class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+            <div class="border-b-2 border-red-800 pb-4 mb-6 flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="brand-logos">
+                        <div class="brand-logo"><img src="https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2022/09/logo-cps-2022.svg" alt="Centro Paula Souza" crossorigin="anonymous"></div>
+                        <div class="brand-logo brand-logo-governo"><img src="https://bkpsitecpsnew.blob.core.windows.net/uploadsitecps/sites/1/2026/06/logo-brasao-do-estado-sp.png" alt="Governo do Estado de São Paulo" crossorigin="anonymous"></div>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-bold text-red-900">ETEC HORTOLÂNDIA</h2>
+                        <p class="text-xs text-slate-600">Centro Paula Souza — Governo do Estado de São Paulo</p>
+                    </div>
+                </div>
+                <div class="text-right text-xs text-slate-600">
+                    <p><strong>Matéria:</strong> Desenvolvimento do Trabalho de Conclusão de Curso (DTCC)</p>
+                    <p><strong>Professor:</strong> Victor de Andrade Machado</p>
+                    <p><strong>Avaliação:</strong> Exercício de Recuperação</p>
+                </div>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200 mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label for="alunoNome" class="block text-xs font-bold text-slate-700 mb-1">Nome completo do aluno</label>
+                    <input type="text" id="alunoNome" class="w-full p-2 border rounded text-sm bg-white" placeholder="Seu nome completo" autocomplete="name">
+                </div>
+                <div>
+                    <label for="alunoNum" class="block text-xs font-bold text-slate-700 mb-1">Número / RA</label>
+                    <input type="text" id="alunoNum" class="w-full p-2 border rounded text-sm bg-white" placeholder="Seu número">
+                </div>
+                <div>
+                    <label for="turma" class="block text-xs font-bold text-slate-700 mb-1">Turma</label>
+                    <input type="text" id="turma" class="w-full p-2 border rounded text-sm bg-white" placeholder="Sua turma">
+                </div>
+                <div>
+                    <label for="dataProva" class="block text-xs font-bold text-slate-700 mb-1">Data</label>
+                    <input type="date" id="dataProva" class="w-full p-2 border rounded text-sm bg-white">
+                </div>
+            </div>
+            <div class="mb-6 p-3 bg-red-50 border-l-4 border-red-800 text-xs text-red-900 rounded">
+                <strong>Orientações:</strong>
+                <ul class="list-disc pl-5 mt-1">
+                    <li>Leia atentamente cada situação e desenvolva respostas completas, utilizando os conceitos estudados em aula.</li>
+                    <li>Não serão consideradas suficientes respostas compostas apenas por definições isoladas.</li>
+                    <li>Preencha seus dados e respostas. Os botões Gerar PDF e Enviar executam a mesma ação: baixar a prova preenchida em PDF.</li>
+                </ul>
+            </div>
+            <div id="questoes" class="space-y-6"></div>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center gap-3 no-print">
+            <button type="button" data-pdf class="px-6 py-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded text-sm">Gerar PDF</button>
+            <button type="button" id="enviar" class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded text-sm">Enviar</button>
+        </div>
+        <p id="mensagem" role="status" aria-live="polite" class="mt-3 text-sm text-slate-700 no-print"></p>
+    </main>
+    <footer class="bg-slate-900 text-slate-400 text-xs py-4 mt-auto text-center no-print">
+        <p>Etec Hortolândia — Desenvolvido por Victor de Andrade Machado (TraceTech)</p>
+    </footer>
+    <script>
+        const questoes = [
+            {
+                titulo: 'Escolha do tema e delimitação',
+                enunciado: 'Um grupo de estudantes decidiu desenvolver um sistema para melhorar a administração de uma clínica médica. Inicialmente, o grupo pretende incluir cadastro de pacientes, agendamento, controle financeiro, prontuários, relatórios, telemedicina e integração com laboratórios.\n\nConsiderando o tempo disponível para o desenvolvimento do TCC, explique por que a proposta precisa ser delimitada. Apresente uma sugestão de recorte para esse projeto e justifique sua escolha.'
+            },
+            {
+                titulo: 'Problema de pesquisa',
+                enunciado: 'Uma equipe deseja desenvolver um aplicativo para facilitar a organização financeira de pequenos comerciantes. Entretanto, ao apresentar a proposta, os integrantes dizem apenas que querem criar um aplicativo moderno e fácil de utilizar.\n\nExplique por que essa descrição ainda não representa um problema de pesquisa bem definido. Em seguida, formule um possível problema que poderia orientar o desenvolvimento do projeto.'
+            },
+            {
+                titulo: 'Objetivos do projeto',
+                enunciado: 'Uma equipe definiu como objetivo geral: desenvolver um sistema web para gerenciamento de estoque de uma pequena loja de materiais de construção.\n\nExplique a diferença entre objetivo geral e objetivos específicos. Depois, apresente três objetivos específicos coerentes com a proposta da equipe.'
+            },
+            {
+                titulo: 'Viabilidade e planejamento',
+                enunciado: 'Um grupo pretende desenvolver uma plataforma com inteligência artificial para analisar documentos, gerar relatórios e realizar recomendações automáticas. Entretanto, nenhum integrante possui experiência com inteligência artificial, o prazo é curto e os computadores disponíveis possuem recursos limitados.\n\nAnalise a situação e explique quais fatores de viabilidade precisam ser considerados antes de manter a proposta. Apresente uma alternativa para tornar o projeto mais realista.'
+            },
+            {
+                titulo: 'Justificativa e público-alvo',
+                enunciado: 'Uma equipe propôs desenvolver um sistema de agendamento para salões de beleza. Durante a apresentação, os estudantes afirmaram que escolheram o tema porque gostam de programação e acreditam que o sistema ficará interessante.\n\nExplique por que essa justificativa é insuficiente em um projeto acadêmico. Indique quais informações deveriam ser acrescentadas e como a identificação do público-alvo contribui para a definição da solução.'
+            },
+            {
+                titulo: 'Pesquisa científica e confiabilidade das fontes',
+                enunciado: 'Durante a elaboração do referencial teórico, um estudante encontrou um artigo científico, uma publicação de um blog pessoal e uma postagem em uma rede social. Ele decidiu utilizar os três materiais sem verificar autoria, data ou procedência.\n\nExplique quais critérios devem ser utilizados para avaliar a confiabilidade de uma fonte de pesquisa. Em sua resposta, analise por que nem toda informação encontrada na internet deve ser utilizada em um trabalho acadêmico.'
+            },
+            {
+                titulo: 'Estratégias de pesquisa',
+                enunciado: 'Um grupo está desenvolvendo um sistema para controle de medicamentos em farmácias e precisa pesquisar sobre gestão de estoque, armazenamento e controle de validade.\n\nExplique como os estudantes poderiam organizar uma estratégia de pesquisa utilizando palavras-chave e combinações de termos. Apresente exemplos de expressões que poderiam ser utilizadas e indique possíveis locais para encontrar materiais confiáveis.'
+            },
+            {
+                titulo: 'Referencial teórico e fundamentação',
+                enunciado: 'Uma equipe escreveu várias páginas sobre o tema do projeto, mas o texto contém opiniões pessoais, informações copiadas de sites e parágrafos sem indicação das fontes consultadas.\n\nExplique qual é a finalidade do referencial teórico em um TCC. Descreva como os estudantes devem utilizar conceitos, autores e pesquisas anteriores para construir uma fundamentação coerente com o projeto.'
+            },
+            {
+                titulo: 'Uso da inteligência artificial e ética acadêmica',
+                enunciado: 'Durante a elaboração do TCC, um estudante utilizou uma ferramenta de inteligência artificial para produzir todo o referencial teórico. O texto apresenta autores, livros e artigos que o estudante não consultou e cuja existência não foi verificada.\n\nAnalise os problemas dessa prática considerando a ética acadêmica. Explique como ferramentas de inteligência artificial podem ser utilizadas como apoio à pesquisa sem comprometer a autoria, a confiabilidade das informações e a responsabilidade dos estudantes.'
+            },
+            {
+                titulo: 'Integração das etapas do TCC',
+                enunciado: 'Uma equipe começou a programar seu sistema antes de definir claramente o problema, os objetivos, o público-alvo e os recursos necessários. Após algumas semanas, percebeu que várias funcionalidades desenvolvidas não atendiam à necessidade inicialmente imaginada.\n\nExplique como o planejamento das etapas do TCC poderia evitar esse tipo de situação. Em sua resposta, relacione problema de pesquisa, objetivos, justificativa, referencial teórico, metodologia, cronograma e desenvolvimento do produto.'
+            }
+        ];
+        const container = document.getElementById('questoes');
+        questoes.forEach((questao, indice) => {
+            const secao = document.createElement('section');
+            secao.className = 'questao p-5 bg-white border border-slate-200 rounded-lg shadow-sm space-y-3';
+            const cabecalho = document.createElement('div');
+            cabecalho.className = 'flex justify-between items-start gap-3';
+            const titulo = document.createElement('h3');
+            titulo.className = 'text-sm font-bold text-slate-800';
+            titulo.textContent = `Questão ${indice + 1} — ${questao.titulo}`;
+            const enunciado = document.createElement('p');
+            enunciado.className = 'text-sm text-slate-700 whitespace-pre-wrap';
+            enunciado.textContent = questao.enunciado;
+            const resposta = document.createElement('textarea');
+            resposta.name = `resposta_${indice}`;
+            resposta.rows = 7;
+            resposta.className = 'w-full p-3 border border-slate-300 rounded text-sm bg-white';
+            resposta.placeholder = 'Digite sua resposta...';
+            resposta.setAttribute('aria-label', `Resposta da questão ${indice + 1}`);
+            cabecalho.appendChild(titulo);
+            secao.append(cabecalho, enunciado, resposta);
+            container.appendChild(secao);
+        });
+
+        const hoje = new Date();
+        document.getElementById('dataProva').value = `${hoje.getFullYear()}-${String(hoje.getMonth() + 1).padStart(2, '0')}-${String(hoje.getDate()).padStart(2, '0')}`;
+        const mensagem = document.getElementById('mensagem');
+        const botoes = document.querySelectorAll('[data-pdf], #enviar');
+
+        function nomeArquivo() {
+            const nome = document.getElementById('alunoNome').value.trim();
+            if (!nome) throw new Error('Preencha o nome completo do aluno antes de gerar o PDF.');
+            const parte = nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu, '_').replace(/^_+|_+$/g, '').toLowerCase();
+            if (!parte) throw new Error('Informe um nome válido para gerar o PDF.');
+            return `prova_dtcc_recuperacao_${parte}.pdf`;
+        }
+
+        function prepararProvaParaPdf() {
+            const original = document.getElementById('prova');
+            const copia = original.cloneNode(true);
+            const camposOriginais = original.querySelectorAll('input, textarea');
+            copia.querySelectorAll('input, textarea').forEach((campo, indice) => {
+                const valor = camposOriginais[indice];
+                const texto = document.createElement('div');
+                texto.className = campo.className;
+                texto.style.whiteSpace = 'pre-wrap';
+                texto.style.minHeight = campo.tagName === 'TEXTAREA' ? `${campo.rows * 1.5}em` : '';
+                texto.textContent = campo.type === 'date' && valor.value
+                    ? valor.value.split('-').reverse().join('/')
+                    : valor.value || '—';
+                campo.replaceWith(texto);
+            });
+            return copia;
+        }
+
+        async function gerarPdf(arquivo) {
+            if (typeof html2pdf !== 'function') throw new Error('Não foi possível carregar o gerador de PDF. Verifique a conexão e recarregue a página.');
+            mensagem.textContent = 'Gerando PDF. Aguarde...';
+            botoes.forEach(botao => { botao.disabled = true; });
+            try {
+                return await html2pdf().set({
+                    margin: 8,
+                    filename: arquivo,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                    pagebreak: { mode: ['css', 'legacy'] }
+                }).from(prepararProvaParaPdf()).outputPdf('blob');
+            } finally {
+                botoes.forEach(botao => { botao.disabled = false; });
+            }
+        }
+
+        function baixarPdf(pdf, arquivo) {
+            const url = URL.createObjectURL(pdf);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = arquivo;
+            link.click();
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+        }
+
+        async function gerarEbaixarPdf() {
+            try {
+                const arquivo = nomeArquivo();
+                const pdf = await gerarPdf(arquivo);
+                baixarPdf(pdf, arquivo);
+                mensagem.textContent = `PDF gerado: ${arquivo}`;
+            } catch (erro) {
+                mensagem.textContent = `Não foi possível gerar o PDF: ${erro.message}`;
+            }
+        }
+
+        document.querySelectorAll('[data-pdf], #enviar').forEach(botao => {
+            botao.addEventListener('click', gerarEbaixarPdf);
+        });
+    </script>
+</body>
+</html>
