@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OtterSenses Academy | Inteligência Ambiental & Aquicultura IoT</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        otter: {
+                            dark: '#1E2B34',      // Azul Petróleo Profundo (Logo)
+                            petrol: '#2C3E4C',    // Azul Petróleo Principal (Logo)
+                            emerald: '#00A896',   // Verde Esmeralda/Ciano (Logo)
+                            teal: '#028090',      // Ciano Secundário (Ondas da Logo)
+                            mint: '#E6F6F4',      // Fundo suave esmeralda
+                            light: '#F4F7F8',     // Fundo neutro claro
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==========================================================================
+           DESIGN TOKENS & IDENTIDADE VISUAL OTTERSENSES
+           ========================================================================== */
+        :root {
+            --color-primary: #2C3E4C;
+            --color-accent: #00A896;
+            --color-accent-hover: #028090;
+            --bg-surface: #F4F7F8;
+        }
+
+        /* Padrão sutil de ondas/topografia inspirado na logo */
+        .hero-pattern {
+            background-color: #1E2B34;
+            background-image: radial-gradient(circle at 85% 20%, rgba(0, 168, 150, 0.18) 0%, transparent 45%),
+                              radial-gradient(circle at 15% 80%, rgba(2, 128, 144, 0.22) 0%, transparent 50%);
+        }
+
+        /* Oculta scrollbar nos filtros horizontais do mobile mantendo o deslize suave */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animação suave nos cards de curso */
+        .course-card {
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
+        }
+        @media (min-width: 768px) {
+            .course-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 20px 25px -5px rgba(44, 62, 76, 0.1), 0 8px 10px -6px rgba(44, 62, 76, 0.05);
+            }
+        }
+    </style>
+</head>
+<body class="bg-otter-light text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+    <!-- ======================================================================
+         1. NAVBAR SUPERIOR (Limpa no Mobile, Completa no Desktop)
+         ====================================================================== -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            
+            <!-- Marca / Logo SVG Vetorial -->
+            <a href="#" class="flex items-center gap-2.5 sm:gap-3 group">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-otter-mint border border-otter-emerald/20 flex items-center justify-center p-1.5 group-hover:scale-105 transition-transform shrink-0">
+                    <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24 12C15 12 10 20 10 31C10 44 19 52 31 52C38 52 44 48 48 42C41 45 32 44 26 38C21 33 20 25 25 20C27 18 30 17 31 15C31 13 28 12 24 12Z" fill="#2C3E4C"/>
+                        <path d="M16 26C14 33 17 42 25 47C21 41 20 33 23 26H16Z" fill="#00A896"/>
+                        <circle cx="24" cy="16" r="1.5" fill="white"/>
+                        <circle cx="37" cy="24" r="2.5" fill="#00A896"/>
+                        <path d="M37 18C40.5 18 43.5 20.5 44 24" stroke="#00A896" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M37 13C43.5 13 48.5 18 49 24" stroke="#028090" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M29 33C35 36 43 35 50 31" stroke="#00A896" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M32 39C38 41 45 40 52 36" stroke="#028090" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="flex items-center gap-1">
+                        <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-otter-petrol">Otter</span>
+                        <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-otter-emerald">Senses</span>
+                        <span class="ml-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest bg-otter-petrol text-white px-1.5 sm:px-2 py-0.5 rounded-md">Academy</span>
+                    </div>
+                    <p class="hidden sm:block text-[10px] font-semibold tracking-wider text-slate-400 uppercase">Inteligência Ambiental & IoT</p>
+                </div>
+            </a>
+
+            <!-- Links de Navegação Desktop -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+                <a href="#catalogo" class="hover:text-otter-emerald transition-colors">Catálogo de Cursos</a>
+                <a href="#planos" class="hover:text-otter-emerald transition-colors">Planos & Empresas</a>
+                <a href="#conteudista" class="hover:text-otter-emerald transition-colors flex items-center gap-1.5">
+                    <span>Seja Instrutor</span>
+                    <span class="w-2 h-2 rounded-full bg-otter-emerald"></span>
+                </a>
+            </nav>
+
+            <!-- Ações Desktop -->
+            <div class="hidden lg:flex items-center gap-3">
+                <a href="https://victormachado15.github.io/meu-site/agro/portal_conteudista.html" target="_blank" rel="noopener noreferrer" 
+                   class="inline-flex items-center gap-2 text-xs font-semibold text-otter-petrol bg-slate-100 hover:bg-slate-200 px-3.5 py-2.5 rounded-xl transition-colors">
+                    <i class="fa-solid fa-cloud-arrow-up text-otter-emerald"></i>
+                    <span>Submeter Curso</span>
+                </a>
+
+                <button onclick="openAuthModal('login')" class="text-sm font-semibold text-otter-petrol hover:text-otter-emerald px-3 py-2 transition-colors">
+                    Entrar
+                </button>
+                
+                <button onclick="openAuthModal('register')" class="bg-otter-emerald hover:bg-otter-teal text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm shadow-otter-emerald/25 transition-all">
+                    Criar Conta Grátis
+                </button>
+            </div>
+
+            <!-- Botões Compactos Mobile (Estilo Landing Page Base - Zero Poluição) -->
+            <div class="flex lg:hidden items-center gap-2">
+                <button onclick="openAuthModal('login')" class="text-xs font-bold text-otter-petrol bg-slate-100 px-3 py-2 rounded-lg">
+                    Entrar
+                </button>
+                <button onclick="toggleMobileMenu()" aria-label="Abrir Menu" class="w-10 h-10 rounded-xl bg-otter-petrol text-white flex items-center justify-center focus:outline-none">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Gaveta de Navegação Mobile (Deslizante / Oculta por padrão) -->
+        <div id="mobile-drawer" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-4 shadow-xl">
+            <nav class="flex flex-col space-y-1 text-sm font-semibold text-slate-700">
+                <a href="#catalogo" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between">
+                    <span>Catálogo de Cursos</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+                </a>
+                <a href="#planos" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between">
+                    <span>Planos & Empresas</span>
+                    <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+                </a>
+                <a href="#conteudista" onclick="toggleMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-slate-50 flex items-center justify-between">
+                    <span>Seja Instrutor</span>
+                    <span class="text-[10px] font-bold bg-otter-mint text-otter-emerald px-2 py-0.5 rounded-full">Novo</span>
+                </a>
+            </nav>
+
+            <div class="pt-3 border-t border-slate-100 grid grid-cols-1 gap-2.5">
+                <button onclick="toggleMobileMenu(); openAuthModal('register');" class="w-full py-3 rounded-xl bg-otter-emerald text-white font-bold text-xs text-center shadow-sm">
+                    Criar Conta Gratuita (Plano Lite)
+                </button>
+                <a href="https://victormachado15.github.io/meu-site/agro/portal_conteudista.html" target="_blank" rel="noopener noreferrer" 
+                   class="w-full py-2.5 rounded-xl bg-slate-100 text-otter-petrol font-semibold text-xs text-center flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-cloud-arrow-up text-otter-emerald"></i>
+                    <span>Portal do Conteudista (Submeter)</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         2. HERO SECTION (Enxuta e Direta no Mobile, Completa no Desktop)
+         ====================================================================== -->
+    <section class="hero-pattern text-white py-12 sm:py-20 lg:py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Coluna Esquerda: Texto e Busca Rápida -->
+                <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] sm:text-xs font-semibold text-teal-200">
+                        <i class="fa-solid fa-microchip text-otter-emerald"></i>
+                        <span>Aquicultura de Precisão & Sistemas IoT</span>
+                    </div>
+                    
+                    <h1 class="font-display text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.2]">
+                        Domine a tecnologia no campo e transforme a <span class="text-otter-emerald">produtividade aquícola.</span>
+                    </h1>
+                    
+                    <p class="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
+                        Capacitação prática desenvolvida por especialistas. Aprenda qualidade da água, sensores IoT e gestão por dados com suporte de <strong>Tutor IA</strong>.
+                    </p>
+
+                    <!-- Barra de Busca de Cursos -->
+                    <div class="bg-white p-1.5 sm:p-2 rounded-2xl shadow-xl max-w-xl flex flex-col sm:flex-row gap-2">
+                        <div class="flex-grow flex items-center px-3 gap-2.5">
+                            <i class="fa-solid fa-magnifying-glass text-slate-400 text-sm"></i>
+                            <input type="text" id="hero-search-input" onkeyup="filterCourses()" 
+                                   placeholder="Buscar curso (ex: Oxigênio, LoRaWAN)..." 
+                                   class="w-full py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none">
+                        </div>
+                        <a href="#catalogo" class="bg-otter-petrol hover:bg-otter-dark text-white font-bold text-xs sm:text-sm px-5 py-2.5 sm:py-3 rounded-xl text-center transition-colors shrink-0">
+                            Explorar Catálogo
+                        </a>
+                    </div>
+
+                    <!-- Indicadores Compactos -->
+                    <div class="pt-3 grid grid-cols-3 gap-2 sm:gap-4 max-w-md border-t border-white/10 text-[11px] sm:text-xs">
+                        <div>
+                            <span class="block text-base sm:text-xl font-display font-extrabold text-white">100%</span>
+                            <span class="text-slate-400">Online e Prático</span>
+                        </div>
+                        <div>
+                            <span class="block text-base sm:text-xl font-display font-extrabold text-otter-emerald">Tutor IA</span>
+                            <span class="text-slate-400">Suporte em Aula</span>
+                        </div>
+                        <div>
+                            <span class="block text-base sm:text-xl font-display font-extrabold text-white">Certificado</span>
+                            <span class="text-slate-400">Validação Digital</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Oculta no Mobile para não poluir a primeira dobra -->
+                <div class="hidden lg:block lg:col-span-5">
+                    <div class="bg-white/5 backdrop-blur-md border border-white/15 rounded-3xl p-6 space-y-5 shadow-2xl">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-otter-emerald">Destaque da Plataforma</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-semibold">Novo Módulo</span>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <h3 class="font-display font-bold text-xl text-white">Monitoramento Inteligente de Qualidade da Água</h3>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Aprenda a interpretar parâmetros físico-químicos em tempo real utilizando sondas multiparâmetros e telemetria OtterSenses.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 text-xs">
+                            <div class="bg-white/5 p-3 rounded-xl border border-white/10">
+                                <i class="fa-regular fa-clock text-otter-emerald mb-1 block"></i>
+                                <span class="text-slate-300">Carga Horária: <strong class="text-white">16h</strong></span>
+                            </div>
+                            <div class="bg-white/5 p-3 rounded-xl border border-white/10">
+                                <i class="fa-solid fa-layer-group text-otter-emerald mb-1 block"></i>
+                                <span class="text-slate-300">Estrutura: <strong class="text-white">4 Módulos</strong></span>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 flex items-center justify-between border-t border-white/10">
+                            <div>
+                                <span class="text-[11px] text-slate-400 block">Disponível nos planos</span>
+                                <span class="text-sm font-bold text-white">Pro & Enterprise B2B</span>
+                            </div>
+                            <a href="#catalogo" class="px-4 py-2.5 bg-otter-emerald hover:bg-otter-teal text-white text-xs font-bold rounded-xl transition-colors">
+                                Ver Ementa &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         3. CATÁLOGO DE CURSOS (Filtros em Carrossel Horizontal no Mobile)
+         ====================================================================== -->
+    <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-6 sm:space-y-8 w-full">
+        
+        <!-- Cabeçalho e Filtros -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-5">
+            <div>
+                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-otter-emerald">Aprenda na Prática</span>
+                <h2 class="font-display text-xl sm:text-3xl font-extrabold text-otter-petrol mt-0.5">Catálogo de Capacitações</h2>
+            </div>
+
+            <!-- Botões de Filtro (Carrossel horizontal no mobile para economizar altura) -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0" id="catalog-filters">
+                <button onclick="setFilter('todos')" data-filter="todos" class="filter-btn active shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-otter-petrol text-white transition-all">
+                    Todos
+                </button>
+                <button onclick="setFilter('lite')" data-filter="lite" class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-otter-emerald transition-all">
+                    <i class="fa-solid fa-unlock text-otter-emerald mr-1"></i> Gratuitos (Lite)
+                </button>
+                <button onclick="setFilter('pro')" data-filter="pro" class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-otter-emerald transition-all">
+                    <i class="fa-solid fa-crown text-amber-500 mr-1"></i> Pro / B2B
+                </button>
+                <button onclick="setFilter('iot')" data-filter="iot" class="filter-btn shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:border-otter-emerald transition-all">
+                    Sistemas & IoT
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid de Cards de Cursos -->
+        <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+            <!-- Injetado via AcademyService -->
+        </div>
+
+    </section>
+
+    <!-- ======================================================================
+         4. PLANOS E ASSINATURAS (Regras RN01, RN02 e RN03)
+         ====================================================================== -->
+    <section id="planos" class="bg-white border-y border-slate-200 py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
+            
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="text-[11px] sm:text-xs font-bold uppercase tracking-wider text-otter-emerald">Modelos de Acesso</span>
+                <h2 class="font-display text-xl sm:text-3xl font-extrabold text-otter-petrol">Escolha a jornada ideal para você ou sua fazenda</h2>
+                <p class="text-xs sm:text-sm text-slate-500">Comece gratuitamente no plano Lite ou desbloqueie todo o catálogo e o Tutor IA.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+                
+                <!-- Plano 1: Aluno Lite -->
+                <div class="border border-slate-200 rounded-3xl p-6 sm:p-8 bg-otter-light/50 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3 sm:space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold text-slate-700">Aluno Lite</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-200 text-slate-700">Gratuito</span>
+                        </div>
+                        <div class="flex items-baseline gap-1">
+                            <span class="font-display text-3xl sm:text-4xl font-extrabold text-otter-petrol">R$ 0</span>
+                            <span class="text-xs text-slate-500">/ para sempre</span>
+                        </div>
+                        <ul class="space-y-2.5 pt-3 border-t border-slate-200 text-xs text-slate-600">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-otter-emerald"></i> Catálogo de cursos gratuitos</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-otter-emerald"></i> Até <strong>2 cursos simultâneos</strong></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-otter-emerald"></i> <strong>1 certificado</strong> a cada 30 dias</li>
+                            <li class="flex items-center gap-2 text-slate-400"><i class="fa-solid fa-xmark"></i> Sem Tutor IA nas aulas</li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openAuthModal('register')" class="w-full py-3 rounded-xl border-2 border-otter-petrol text-otter-petrol hover:bg-otter-petrol hover:text-white font-bold text-xs transition-colors">
+                        Cadastrar Gratuitamente
+                    </button>
+                </div>
+
+                <!-- Plano 2: Aluno Pro B2C -->
+                <div class="border-2 border-otter-emerald rounded-3xl p-6 sm:p-8 bg-white shadow-lg relative flex flex-col justify-between space-y-6">
+                    <div class="absolute -top-3 right-6 bg-otter-emerald text-white text-[10px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full">
+                        Mais Escolhido
+                    </div>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold text-otter-petrol">Aluno Pro (B2C)</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-otter-mint text-otter-emerald">Individual</span>
+                        </div>
+                        <div class="flex items-baseline gap-1">
+                            <span class="font-display text-3xl sm:text-4xl font-extrabold text-otter-petrol">R$ 49,90</span>
+                            <span class="text-xs text-slate-500">/ mês</span>
+                        </div>
+                        <ul class="space-y-2.5 pt-3 border-t border-slate-100 text-xs text-slate-700">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-otter-emerald"></i> Cursos Gratuitos e Premium ilimitados</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-otter-emerald"></i> Matrículas e certificados <strong>ilimitados</strong></li>
+                            <li class="flex items-center gap-2 font-semibold text-otter-petrol"><i class="fa-solid fa-robot text-otter-emerald"></i> Acesso completo ao Tutor IA (RAG)</li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openAuthModal('register')" class="w-full py-3.5 rounded-xl bg-otter-emerald hover:bg-otter-teal text-white font-bold text-xs shadow-md shadow-otter-emerald/25 transition-all">
+                        Assinar Plano Pro
+                    </button>
+                </div>
+
+                <!-- Plano 3: Enterprise B2B -->
+                <div class="border border-slate-800 rounded-3xl p-6 sm:p-8 bg-otter-dark text-white flex flex-col justify-between space-y-6">
+                    <div class="space-y-3 sm:space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-bold text-white">Enterprise (B2B)</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/10 text-teal-300">Fazendas</span>
+                        </div>
+                        <div class="flex items-baseline gap-1">
+                            <span class="font-display text-2xl sm:text-3xl font-extrabold text-white">Pacotes de Licenças</span>
+                        </div>
+                        <ul class="space-y-2.5 pt-3 border-t border-white/10 text-xs text-slate-300">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-otter-emerald"></i> Pacotes flexíveis (5, 15 ou 50 <em>seats</em>)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-otter-emerald"></i> Dashboard do Gestor com progresso da equipe</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-otter-emerald"></i> <strong>Trilhas Empresariais Privadas</strong> + Tutor IA</li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openAuthModal('b2b')" class="w-full py-3 rounded-xl bg-white text-otter-dark hover:bg-slate-100 font-bold text-xs transition-colors">
+                        Cadastrar Empresa / Licenças
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         5. CHAMADA PARA CONTEUDISTAS (Link direto para o GitHub Pages)
+         ====================================================================== -->
+    <section id="conteudista" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 w-full">
+        <div class="bg-gradient-to-r from-otter-petrol to-otter-dark rounded-3xl p-6 sm:p-12 text-white shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-2xl">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-otter-emerald/20 text-teal-300 text-[11px] font-bold">
+                    <i class="fa-solid fa-chalkboard-user"></i> Produtores de Conteúdo
+                </span>
+                <h2 class="font-display text-xl sm:text-3xl font-extrabold">É especialista em Aquicultura, Agro ou Sistemas?</h2>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Submeta seu curso no portal guiado. Após aprovação e publicação, você ganha <strong>acesso Pro</strong> e vincula seu currículo à OtterSenses Academy.
+                </p>
+            </div>
+
+            <a href="https://victormachado15.github.io/meu-site/agro/portal_conteudista.html" target="_blank" rel="noopener noreferrer"
+               class="w-full lg:w-auto px-6 py-3.5 rounded-2xl bg-otter-emerald hover:bg-otter-teal text-white font-bold text-xs sm:text-sm text-center shadow-lg transition-all flex items-center justify-center gap-2 shrink-0">
+                <i class="fa-solid fa-file-arrow-up"></i>
+                <span>Submeter Curso Agora</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         6. FOOTER COMPACTO
+         ====================================================================== -->
+    <footer class="bg-otter-dark text-slate-400 text-xs py-10 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left">
+            <div class="space-y-1">
+                <div class="flex items-center justify-center sm:justify-start gap-2 text-white font-display font-bold text-sm">
+                    <span class="w-2 h-2 rounded-full bg-otter-emerald"></span>
+                    OtterSenses Academy
+                </div>
+                <p class="text-[11px] text-slate-500">&copy; 2026 OtterSenses Inteligência Ambiental.</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-5 text-[11px]">
+                <a href="#catalogo" class="hover:text-white">Catálogo</a>
+                <a href="#planos" class="hover:text-white">Planos</a>
+                <a href="https://victormachado15.github.io/meu-site/agro/portal_conteudista.html" target="_blank" class="hover:text-white">Portal Conteudista</a>
+                <a href="javascript:void(0)" onclick="alertSimulado('Módulo de Helpdesk (RF-14) será conectado na Etapa 4.')" class="hover:text-white">Suporte</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+         MODAL RÁPIDO DE ACESSO (Firebase Auth Ready)
+         ====================================================================== -->
+    <div id="auth-modal" class="fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl space-y-5 relative">
+            <button onclick="closeAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-500">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="space-y-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-otter-emerald">OtterSenses ID</span>
+                <h3 id="modal-title" class="font-display text-xl sm:text-2xl font-extrabold text-otter-petrol">Acessar Plataforma</h3>
+                <p id="modal-subtitle" class="text-xs text-slate-500">Autenticação unificada via Firebase Auth & PostgreSQL.</p>
+            </div>
+
+            <!-- Simulador de Perfis para Testes Locais -->
+            <div class="bg-otter-mint/60 border border-otter-emerald/20 rounded-2xl p-3.5 space-y-2">
+                <span class="text-[11px] font-bold text-otter-petrol flex items-center gap-1.5">
+                    <i class="fa-solid fa-flask text-otter-emerald"></i> Simular Perfil (Modo Dev):
+                </span>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="simulateLogin('Aluno Lite (Free)')" class="text-left px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700">
+                        👤 Aluno Lite
+                    </button>
+                    <button onclick="simulateLogin('Aluno Pro (B2C)')" class="text-left px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-otter-emerald">
+                        👑 Aluno Pro
+                    </button>
+                    <button onclick="simulateLogin('Gestor B2B (Fazenda)')" class="text-left px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-otter-petrol">
+                        🏢 Gestor B2B
+                    </button>
+                    <button onclick="simulateLogin('Admin OtterSenses')" class="text-left px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-800">
+                        🛡️ Admin
+                    </button>
+                </div>
+            </div>
+
+            <form onsubmit="event.preventDefault(); simulateLogin('Usuário Padrão');" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">E-mail</label>
+                    <input type="email" required placeholder="seu@email.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-otter-emerald focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Senha</label>
+                    <input type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-otter-emerald focus:outline-none">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-otter-petrol hover:bg-otter-dark text-white font-bold text-sm transition-colors">
+                    Continuar
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ======================================================================
+         CAMADA DE SERVIÇOS (Preparada para API Django/PostgreSQL + Firebase)
+         ====================================================================== -->
+    <script>
+        const AcademyService = {
+            getCursosPublicos() {
+                return [
+                    {
+                        id: "curso-01",
+                        titulo: "Fundamentos da Qualidade da Água na Aquicultura",
+                        categoria: "Qualidade da Água",
+                        tagTecnica: "agro",
+                        planoMinimo: "lite",
+                        cargaHoraria: "12h",
+                        modulos: 3,
+                        instrutor: "Dr. Carlos Mendes",
+                        descricao: "Compreenda o equilíbrio entre oxigênio dissolvido, pH, amônia e temperatura em viveiros escavados e tanques-rede.",
+                        corCapa: "from-teal-700 to-emerald-900",
+                        icone: "fa-water"
+                    },
+                    {
+                        id: "curso-02",
+                        titulo: "Sensores IoT e Telemetria LoRaWAN no Campo",
+                        categoria: "Sistemas & IoT",
+                        tagTecnica: "iot",
+                        planoMinimo: "pro",
+                        cargaHoraria: "16h",
+                        modulos: 4,
+                        instrutor: "Eng.ª Mariana Silva",
+                        descricao: "Instalação, calibração de sondas multiparâmetros, configuração de gateways LoRaWAN e integração com o OtterSenses Manager.",
+                        corCapa: "from-slate-800 to-cyan-900",
+                        icone: "fa-tower-broadcast"
+                    },
+                    {
+                        id: "curso-03",
+                        titulo: "Manejo Alimentar e Conversão em Piscicultura",
+                        categoria: "Produção Aquícola",
+                        tagTecnica: "agro",
+                        planoMinimo: "lite",
+                        cargaHoraria: "10h",
+                        modulos: 3,
+                        instrutor: "Zootec. Roberto Alves",
+                        descricao: "Cálculo de biomassa, ajuste de arraçoamento conforme temperatura da água e redução de desperdício de ração.",
+                        corCapa: "from-emerald-800 to-slate-900",
+                        icone: "fa-fish-fins"
+                    },
+                    {
+                        id: "curso-04",
+                        titulo: "Automação de Aeradores por Dados em Tempo Real",
+                        categoria: "Sistemas & IoT",
+                        tagTecnica: "iot",
+                        planoMinimo: "pro",
+                        cargaHoraria: "14h",
+                        modulos: 4,
+                        instrutor: "Eng. Victor Machado",
+                        descricao: "Como configurar gatilhos automáticos de acionamento baseados em curvas de oxigênio dissolvido para economia de energia.",
+                        corCapa: "from-cyan-900 to-slate-900",
+                        icone: "fa-gears"
+                    },
+                    {
+                        id: "curso-05",
+                        titulo: "Biosseguridade e Prevenção de Enfermidades",
+                        categoria: "Sanidade",
+                        tagTecnica: "agro",
+                        planoMinimo: "pro",
+                        cargaHoraria: "15h",
+                        modulos: 3,
+                        instrutor: "Dra. Fernanda Costa",
+                        descricao: "Protocolos sanitários, quarentena, monitoramento preventivo e boas práticas de manejo para evitar perdas no lote.",
+                        corCapa: "from-slate-700 to-teal-900",
+                        icone: "fa-shield-virus"
+                    },
+                    {
+                        id: "curso-06",
+                        titulo: "Introdução ao OtterSenses Manager",
+                        categoria: "Plataforma",
+                        tagTecnica: "iot",
+                        planoMinimo: "lite",
+                        cargaHoraria: "8h",
+                        modulos: 3,
+                        instrutor: "Equipe OtterSenses",
+                        descricao: "Primeiros passos na leitura de dashboards, configuração de alertas críticos no WhatsApp/E-mail e exportação de relatórios.",
+                        corCapa: "from-otter-petrol to-otter-dark",
+                        icone: "fa-chart-line"
+                    }
+                ];
+            }
+        };
+
+        let currentFilter = 'todos';
+
+        // Toggle do Menu Mobile
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobile-drawer');
+            const icon = document.getElementById('mobile-menu-icon');
+            
+            if (drawer.classList.contains('hidden')) {
+                drawer.classList.remove('hidden');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                drawer.classList.add('hidden');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        function renderCourses(cursos) {
+            const grid = document.getElementById('courses-grid');
+            
+            if (cursos.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-10 bg-white rounded-3xl border border-slate-200">
+                        <i class="fa-solid fa-magnifying-glass text-2xl text-slate-300 mb-2"></i>
+                        <p class="text-sm font-semibold text-slate-700">Nenhum curso encontrado.</p>
+                        <button onclick="setFilter('todos'); document.getElementById('hero-search-input').value='';" class="mt-2 text-xs font-bold text-otter-emerald hover:underline">
+                            Limpar filtros
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = cursos.map(curso => {
+                const isPro = curso.planoMinimo === 'pro';
+                const badgeHTML = isPro 
+                    ? `<span class="px-2.5 py-1 rounded-lg bg-amber-400/20 text-amber-200 border border-amber-400/30 text-[10px] sm:text-[11px] font-bold flex items-center gap-1"><i class="fa-solid fa-crown text-amber-400"></i> Pro / B2B</span>`
+                    : `<span class="px-2.5 py-1 rounded-lg bg-emerald-400/20 text-emerald-200 border border-emerald-400/30 text-[10px] sm:text-[11px] font-bold">Gratuito</span>`;
+
+                return `
+                    <article class="course-card bg-white rounded-3xl border border-slate-200 overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="h-32 sm:h-36 bg-gradient-to-br ${curso.corCapa} p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+                                <i class="fa-solid ${curso.icone} text-white/10 text-6xl sm:text-7xl absolute -right-2 -bottom-2"></i>
+                                <div class="flex items-center justify-between relative z-10">
+                                    <span class="text-[10px] sm:text-[11px] font-semibold text-white/90 bg-black/25 backdrop-blur-sm px-2.5 py-1 rounded-lg">
+                                        ${curso.categoria}
+                                    </span>
+                                    ${badgeHTML}
+                                </div>
+                                <div class="relative z-10 flex items-center gap-3 text-[11px] text-white/80 font-medium">
+                                    <span><i class="fa-regular fa-clock mr-1"></i>${curso.cargaHoraria}</span>
+                                    <span>•</span>
+                                    <span><i class="fa-solid fa-layer-group mr-1"></i>${curso.modulos} Módulos</span>
+                                </div>
+                            </div>
+
+                            <div class="p-5 sm:p-6 space-y-2.5">
+                                <h3 class="font-display font-bold text-base sm:text-lg text-otter-petrol leading-snug">
+                                    ${curso.titulo}
+                                </h3>
+                                <p class="text-xs text-slate-500 leading-relaxed line-clamp-3">
+                                    ${curso.descricao}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="px-5 sm:px-6 py-3.5 sm:py-4 bg-slate-50/70 border-t border-slate-100 flex items-center justify-between">
+                            <div class="text-[11px] text-slate-500">
+                                <span class="block text-slate-400 text-[10px]">Conteudista</span>
+                                <strong class="text-slate-700">${curso.instrutor}</strong>
+                            </div>
+                            <button onclick="openAuthModal('login')" class="px-3.5 py-2 rounded-xl bg-white hover:bg-otter-emerald text-otter-petrol hover:text-white border border-slate-200 hover:border-otter-emerald text-xs font-bold transition-all">
+                                Acessar
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                    btn.classList.add('bg-otter-petrol', 'text-white');
+                } else {
+                    btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+                    btn.classList.remove('bg-otter-petrol', 'text-white');
+                }
+            });
+            filterCourses();
+        }
+
+        function filterCourses() {
+            const searchTerm = document.getElementById('hero-search-input').value.toLowerCase();
+            const allCourses = AcademyService.getCursosPublicos();
+
+            const filtered = allCourses.filter(c => {
+                const matchesSearch = c.titulo.toLowerCase().includes(searchTerm) || 
+                                      c.descricao.toLowerCase().includes(searchTerm) ||
+                                      c.categoria.toLowerCase().includes(searchTerm);
+                
+                if (!matchesSearch) return false;
+                if (currentFilter === 'todos') return true;
+                if (currentFilter === 'lite') return c.planoMinimo === 'lite';
+                if (currentFilter === 'pro') return c.planoMinimo === 'pro';
+                if (currentFilter === 'iot') return c.tagTecnica === 'iot';
+                return true;
+            });
+
+            renderCourses(filtered);
+        }
+
+        function openAuthModal(mode) {
+            const modal = document.getElementById('auth-modal');
+            const title = document.getElementById('modal-title');
+            const subtitle = document.getElementById('modal-subtitle');
+
+            if (mode === 'register') {
+                title.innerText = 'Criar Conta Gratuita';
+                subtitle.innerText = 'Inicie no Plano Lite (até 2 cursos simultâneos) via Firebase Auth.';
+            } else if (mode === 'b2b') {
+                title.innerText = 'Cadastro Corporativo (B2B)';
+                subtitle.innerText = 'Crie o Tenant da sua fazenda/empresa e gerencie licenças.';
+            } else {
+                title.innerText = 'Entrar na Academy';
+                subtitle.innerText = 'Use suas credenciais do OtterSenses Manager.';
+            }
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+
+        function simulateLogin(perfil) {
+            closeAuthModal();
+            alertSimulado(`Sessão iniciada como: ${perfil}.\n\nNa Etapa 2 e 3, este botão redirecionará para a Sala de Aula e Dashboard com as permissões aplicadas!`);
+        }
+
+        function alertSimulado(mensagem) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-4 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm z-50 bg-otter-dark text-white border border-otter-emerald/40 px-4 py-3.5 rounded-2xl shadow-2xl text-xs leading-relaxed whitespace-pre-line transition-all duration-300';
+            toast.innerHTML = `<div class="flex items-start gap-3"><i class="fa-solid fa-circle-info text-otter-emerald text-base mt-0.5"></i><div>${mensagem}</div></div>`;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 4500);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCourses(AcademyService.getCursosPublicos());
+        });
+    </script>
+</body>
+</html>
